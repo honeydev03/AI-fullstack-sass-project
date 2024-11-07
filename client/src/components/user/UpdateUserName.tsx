@@ -19,7 +19,7 @@ const UpdateUserName = (props: Props) => {
   const updateUser = async () => {
     try {
       setIsEdit(false)
-      await mutation.mutateAsync({ id: props.user.id, name: name })
+      await mutation.mutateAsync({ id: props.user.id, name })
       props.onUpdate()
     } catch (error) {
       console.log(error)
@@ -28,7 +28,7 @@ const UpdateUserName = (props: Props) => {
 
   return (
     <div>
-      <div className="flex items-center gap-2 h-10">
+      <div className="flex items-center gap-2">
         <div>Name: </div>
         {!isEdit ? (
           <div className="flex items-center gap-2 group" onClick={() => setIsEdit(true)}>
