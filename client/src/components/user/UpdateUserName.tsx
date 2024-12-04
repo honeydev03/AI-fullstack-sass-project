@@ -53,6 +53,7 @@ const UpdateUserName = (props: Props) => {
                 type="text"
                 placeholder="Name"
                 onKeyDown={(e) => {
+                  if (e.key === "Escape") setIsEdit(false)
                   if (e.key === "Enter") updateUser()
                 }}
                 className="pr-20"
